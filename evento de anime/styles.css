@@ -1,0 +1,774 @@
+/* ===================================
+   RESET Y VARIABLES GLOBALES
+=================================== */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+:root {
+  --morado: #4a1c8c;
+  --morado-oscuro: #2d1157;
+  --rosa: #e91e8c;
+  --amarillo: #ffd600;
+  --blanco: #ffffff;
+  --gris-claro: #f5f0ff;
+  --texto: #1a0a2e;
+}
+
+body {
+  font-family: 'Nunito', sans-serif;
+  color: var(--texto);
+  background: var(--blanco);
+}
+
+/* clearfix para limpiar floats */
+.clearfix::after {
+  content: '';
+  display: table;
+  clear: both;
+}
+
+/* ===================================
+   HEADER Y NAVEGACIÓN
+=================================== */
+header {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background: var(--morado-oscuro);
+  padding: 0 2rem;
+  height: 64px;
+  line-height: 64px;
+  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.4);
+  overflow: hidden;
+}
+
+.logo {
+  float: left;
+  font-family: 'Bangers', cursive;
+  font-size: 1.6rem;
+  color: var(--amarillo);
+  letter-spacing: 2px;
+  line-height: 64px;
+}
+
+nav {
+  float: right;
+  line-height: 64px;
+}
+
+nav a {
+  display: inline-block;
+  color: var(--blanco);
+  text-decoration: none;
+  margin-left: 1.5rem;
+  font-weight: 600;
+  font-size: 0.9rem;
+  transition: color 0.2s;
+  vertical-align: middle;
+}
+
+nav a:hover {
+  color: var(--amarillo);
+}
+
+.hamburger {
+  display: none;
+  float: right;
+  background: none;
+  border: none;
+  cursor: pointer;
+  margin-top: 18px;
+}
+
+.hamburger span {
+  display: block;
+  width: 24px;
+  height: 2px;
+  background: var(--blanco);
+  margin: 5px 0;
+}
+
+/* ===================================
+   HERO / SECCIÓN INICIO
+=================================== */
+#inicio {
+  background: linear-gradient(135deg, var(--morado-oscuro) 0%, #6a0f8e 60%, #2d1157 100%);
+  min-height: 90vh;
+  text-align: center;
+  padding: 4rem 2rem;
+  position: relative;
+  overflow: hidden;
+}
+
+#inicio::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0; bottom: 0;
+  background: url('https://images.unsplash.com/photo-1541562232579-512a21360020?auto=format&fit=crop&w=1200&q=60') center / cover no-repeat;
+  opacity: 0.15;
+}
+
+.hero-content {
+  position: relative;
+  z-index: 1;
+  max-width: 800px;
+  margin: 0 auto;
+  padding-top: 8vh;
+}
+
+.badge {
+  display: inline-block;
+  background: var(--rosa);
+  color: var(--blanco);
+  font-weight: 700;
+  font-size: 0.85rem;
+  padding: 6px 18px;
+  border-radius: 999px;
+  letter-spacing: 1px;
+  margin-bottom: 1rem;
+  text-transform: uppercase;
+}
+
+h1 {
+  font-family: 'Bangers', cursive;
+  font-size: clamp(3rem, 8vw, 6rem);
+  color: var(--blanco);
+  letter-spacing: 4px;
+  line-height: 1;
+  text-shadow: 0 0 30px rgba(233, 30, 140, 0.5);
+  margin-bottom: 1rem;
+}
+
+h1 span {
+  color: var(--amarillo);
+}
+
+.hero-sub {
+  font-size: 1.15rem;
+  color: rgba(255, 255, 255, 0.85);
+  margin-bottom: 2rem;
+  max-width: 560px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+/* hero-datos con inline-block */
+.hero-datos {
+  margin-bottom: 2.5rem;
+  font-size: 0;
+}
+
+.dato {
+  display: inline-block;
+  vertical-align: top;
+  background: rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 12px;
+  padding: 0.75rem 1.25rem;
+  color: var(--blanco);
+  font-size: 0.95rem;
+  margin: 0 0.5rem 0.75rem;
+}
+
+.dato strong {
+  color: var(--amarillo);
+  display: block;
+  font-size: 1.1rem;
+}
+
+/* ===================================
+   BOTONES
+=================================== */
+.btn-primary {
+  display: inline-block;
+  background: var(--rosa);
+  color: var(--blanco);
+  font-family: 'Bangers', cursive;
+  font-size: 1.3rem;
+  letter-spacing: 2px;
+  padding: 14px 40px;
+  border-radius: 999px;
+  text-decoration: none;
+  transition: transform 0.15s, box-shadow 0.15s;
+  box-shadow: 0 4px 20px rgba(233, 30, 140, 0.4);
+}
+
+.btn-primary:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 28px rgba(233, 30, 140, 0.5);
+}
+
+.btn-submit {
+  display: block;
+  width: 100%;
+  padding: 14px;
+  background: var(--amarillo);
+  color: var(--morado-oscuro);
+  border: none;
+  border-radius: 999px;
+  font-family: 'Bangers', cursive;
+  font-size: 1.3rem;
+  letter-spacing: 2px;
+  cursor: pointer;
+  margin-top: 0.5rem;
+  transition: transform 0.15s, box-shadow 0.15s;
+}
+
+.btn-submit:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.2);
+}
+
+/* ===================================
+   LAYOUT GENERAL
+=================================== */
+section {
+  padding: 5rem 2rem;
+}
+
+.container {
+  max-width: 1100px;
+  margin: 0 auto;
+}
+
+.section-title {
+  font-family: 'Bangers', cursive;
+  font-size: clamp(2rem, 5vw, 3rem);
+  letter-spacing: 3px;
+  color: var(--morado);
+  text-align: center;
+  margin-bottom: 0.5rem;
+}
+
+.section-sub {
+  text-align: center;
+  color: #666;
+  margin-bottom: 3rem;
+  font-size: 1rem;
+}
+
+.divider {
+  width: 60px;
+  height: 4px;
+  background: var(--rosa);
+  border-radius: 2px;
+  margin: 0.75rem auto 1.5rem;
+}
+
+.divider-blanco { background: var(--blanco); }
+.titulo-amarillo { color: var(--amarillo); }
+.texto-claro { color: rgba(255, 255, 255, 0.85); }
+
+/* ===================================
+   SECCIÓN SOBRE EL EVENTO
+=================================== */
+#evento {
+  background: var(--gris-claro);
+}
+
+.sobre-grid {
+  width: 100%;
+  overflow: hidden;
+}
+
+.sobre-img {
+  float: left;
+  width: 48%;
+  margin-right: 4%;
+}
+
+.sobre-img img {
+  width: 100%;
+  border-radius: 16px;
+  object-fit: cover;
+  max-height: 380px;
+  display: block;
+}
+
+.sobre-texto {
+  float: left;
+  width: 48%;
+}
+
+.sobre-texto p {
+  font-size: 1.05rem;
+  line-height: 1.8;
+  color: #444;
+  margin-bottom: 1rem;
+}
+
+.sobre-texto h3 {
+  font-family: 'Bangers', cursive;
+  font-size: 1.6rem;
+  letter-spacing: 2px;
+  color: var(--morado);
+  margin-bottom: 1rem;
+}
+
+/* ===================================
+   SECCIÓN ACTIVIDADES
+=================================== */
+.cards-grid {
+  font-size: 0;
+  margin: -0.75rem;
+}
+
+.card {
+  display: inline-block;
+  vertical-align: top;
+  width: calc(33.333% - 1.5rem);
+  margin: 0.75rem;
+  background: var(--blanco);
+  border: 1.5px solid #e8d8ff;
+  border-radius: 16px;
+  padding: 1.75rem 1.25rem;
+  text-align: center;
+  font-size: 1rem;
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 8px 24px rgba(74, 28, 140, 0.12);
+}
+
+.card-icon {
+  font-size: 2.5rem;
+  margin-bottom: 0.75rem;
+  display: block;
+}
+
+.card h3 {
+  font-weight: 700;
+  color: var(--morado);
+  margin-bottom: 0.5rem;
+  font-size: 1rem;
+}
+
+.card p {
+  font-size: 0.9rem;
+  color: #666;
+  line-height: 1.5;
+}
+
+/* ===================================
+   SECCIÓN GALERÍA
+=================================== */
+#galeria {
+  background: var(--blanco);
+}
+
+.galeria-grid {
+  font-size: 0;
+  margin: -0.5rem;
+}
+
+.galeria-grid img {
+  display: inline-block;
+  vertical-align: top;
+  width: calc(33.333% - 1rem);
+  height: 220px;
+  object-fit: cover;
+  border-radius: 12px;
+  margin: 0.5rem;
+  font-size: 1rem;
+  transition: transform 0.2s;
+}
+
+.galeria-grid img:hover {
+  transform: scale(1.03);
+}
+
+/* ===================================
+   SECCIÓN ESPACIOS
+=================================== */
+#espacios {
+  background: var(--morado-oscuro);
+}
+
+#espacios .section-title { color: var(--amarillo); }
+#espacios .section-sub   { color: rgba(255, 255, 255, 0.7); }
+
+.espacios-grid {
+  overflow: hidden;
+}
+
+.espacio-card {
+  float: left;
+  width: 48%;
+  margin-right: 4%;
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  border-radius: 16px;
+  padding: 2rem;
+}
+
+.espacio-card:last-child {
+  margin-right: 0;
+}
+
+.espacio-card h3 {
+  font-family: 'Bangers', cursive;
+  font-size: 1.6rem;
+  letter-spacing: 2px;
+  margin-bottom: 1rem;
+}
+
+.verde h3          { color: #4cff91; }
+.amarillo-espacio h3 { color: var(--amarillo); }
+
+.espacio-card ul { list-style: none; }
+
+.espacio-card li {
+  color: rgba(255, 255, 255, 0.85);
+  padding: 0.4rem 0;
+  font-size: 0.95rem;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.07);
+}
+
+.espacio-card li::before {
+  content: '▸ ';
+  color: var(--rosa);
+}
+
+/* ===================================
+   SECCIÓN CRONOGRAMA
+=================================== */
+#cronograma {
+  background: var(--gris-claro);
+}
+
+.crono-grid {
+  overflow: hidden;
+}
+
+.dia-card {
+  float: left;
+  width: 48%;
+  margin-right: 4%;
+  background: var(--blanco);
+  border-radius: 16px;
+  padding: 1.75rem;
+  border: 1.5px solid #e8d8ff;
+}
+
+.dia-card:last-child {
+  margin-right: 0;
+}
+
+.dia-card h3 {
+  font-family: 'Bangers', cursive;
+  font-size: 1.5rem;
+  letter-spacing: 2px;
+  color: var(--morado);
+  margin-bottom: 1.25rem;
+  padding-bottom: 0.75rem;
+  border-bottom: 2px solid var(--rosa);
+}
+
+.horario-item {
+  padding: 0.5rem 0;
+  border-bottom: 1px solid #f0e8ff;
+  font-size: 0.92rem;
+  overflow: hidden;
+}
+
+.hora {
+  float: left;
+  color: var(--rosa);
+  font-weight: 700;
+  width: 55px;
+}
+
+.actividad {
+  display: block;
+  margin-left: 55px;
+  color: #444;
+}
+
+/* ===================================
+   SECCIÓN UBICACIÓN
+=================================== */
+#ubicacion {
+  background: var(--gris-claro);
+}
+
+.ubicacion-wrap {
+  overflow: hidden;
+}
+
+.ubicacion-info {
+  float: left;
+  width: 48%;
+  margin-right: 4%;
+}
+
+.ubicacion-info h3 {
+  font-family: 'Bangers', cursive;
+  font-size: 1.6rem;
+  letter-spacing: 2px;
+  color: var(--morado);
+  margin-bottom: 1rem;
+}
+
+.ubicacion-info p {
+  color: #555;
+  line-height: 1.7;
+  margin-bottom: 0.75rem;
+  font-size: 0.97rem;
+}
+
+.mapa-embed {
+  float: left;
+  width: 48%;
+  border-radius: 16px;
+  overflow: hidden;
+  border: 2px solid #e8d8ff;
+}
+
+.mapa-embed iframe {
+  width: 100%;
+  height: 340px;
+  border: none;
+  display: block;
+}
+
+/* ===================================
+   SECCIÓN REGISTRO
+=================================== */
+#registro {
+  background: linear-gradient(135deg, var(--morado) 0%, var(--rosa) 100%);
+  text-align: center;
+}
+
+.form-card {
+  background: rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 20px;
+  padding: 2.5rem;
+  max-width: 520px;
+  margin: 0 auto;
+}
+
+.form-group {
+  margin-bottom: 1.25rem;
+  text-align: left;
+}
+
+.form-group label {
+  display: block;
+  color: rgba(255, 255, 255, 0.9);
+  font-weight: 600;
+  font-size: 0.9rem;
+  margin-bottom: 6px;
+}
+
+.form-group input,
+.form-group select {
+  display: block;
+  width: 100%;
+  padding: 12px 16px;
+  border-radius: 10px;
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  background: rgba(255, 255, 255, 0.15);
+  color: var(--blanco);
+  font-family: 'Nunito', sans-serif;
+  font-size: 0.95rem;
+  outline: none;
+  transition: border-color 0.2s;
+}
+
+.form-group input::placeholder {
+  color: rgba(255, 255, 255, 0.5);
+}
+
+.form-group input:focus,
+.form-group select:focus {
+  border-color: var(--amarillo);
+}
+
+.form-group select option {
+  background: var(--morado);
+  color: var(--blanco);
+}
+
+/* ===================================
+   FOOTER
+=================================== */
+footer {
+  background: var(--morado-oscuro);
+  color: rgba(255, 255, 255, 0.7);
+  text-align: center;
+  padding: 2.5rem 2rem;
+}
+
+.footer-logo {
+  font-family: 'Bangers', cursive;
+  font-size: 1.8rem;
+  color: var(--amarillo);
+  letter-spacing: 3px;
+  margin-bottom: 1rem;
+}
+
+.footer-links {
+  margin-bottom: 1rem;
+  font-size: 0;
+}
+
+.footer-links a {
+  display: inline-block;
+  color: rgba(255, 255, 255, 0.7);
+  text-decoration: none;
+  font-size: 0.9rem;
+  margin: 0 0.75rem;
+  transition: color 0.2s;
+}
+
+.footer-links a:hover {
+  color: var(--amarillo);
+}
+
+.footer-copy {
+  font-size: 0.82rem;
+  margin-top: 0.5rem;
+}
+
+/* ===================================
+   RESPONSIVE
+=================================== */
+@media (max-width: 768px) {
+  nav        { display: none; }
+  .hamburger { display: block; }
+
+  nav.open {
+    display: block;
+    float: none;
+    position: absolute;
+    top: 64px;
+    left: 0;
+    right: 0;
+    background: var(--morado-oscuro);
+    padding: 1rem 2rem;
+    line-height: 2.2;
+  }
+
+  nav.open a {
+    display: block;
+    margin-left: 0;
+    font-size: 1rem;
+  }
+
+  .sobre-img,
+  .sobre-texto,
+  .espacio-card,
+  .dia-card,
+  .ubicacion-info,
+  .mapa-embed {
+    float: none;
+    width: 100%;
+    margin-right: 0;
+    margin-bottom: 1.5rem;
+  }
+
+  .card {
+    width: calc(50% - 1.5rem);
+  }
+
+  .galeria-grid img {
+    width: calc(50% - 1rem);
+  }
+}
+
+@media (max-width: 480px) {
+  .card {
+    width: calc(100% - 1.5rem);
+  }
+
+  .galeria-grid img {
+    width: calc(100% - 1rem);
+  }
+}
+
+/* ===================================
+   SECCIÓN REGISTRO CON QR
+=================================== */
+.registro-wrap {
+  max-width: 900px;
+  margin: 0 auto;
+}
+
+.registro-formulario {
+  float: left;
+  width: 55%;
+  margin-right: 5%;
+}
+
+.registro-qr {
+  float: left;
+  width: 40%;
+}
+
+.qr-card {
+  background: rgba(255, 255, 255, 0.12);
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  border-radius: 20px;
+  padding: 2rem 1.5rem;
+  text-align: center;
+  margin-top: 0;
+}
+
+.qr-titulo {
+  color: var(--amarillo);
+  font-weight: 700;
+  font-size: 1.05rem;
+  margin-bottom: 1.25rem;
+  letter-spacing: 0.5px;
+}
+
+.qr-imagen {
+  background: var(--blanco);
+  border-radius: 12px;
+  padding: 14px;
+  display: inline-block;
+  margin-bottom: 1.25rem;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.2);
+}
+
+.qr-imagen canvas,
+.qr-imagen img {
+  display: block;
+  width: 180px !important;
+  height: 180px !important;
+}
+
+.qr-texto {
+  color: rgba(255, 255, 255, 0.8);
+  font-size: 0.88rem;
+  line-height: 1.6;
+  margin-bottom: 0.75rem;
+}
+
+.qr-url {
+  color: var(--amarillo);
+  font-size: 0.82rem;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+  word-break: break-all;
+}
+
+/* Responsive QR */
+@media (max-width: 768px) {
+  .registro-formulario,
+  .registro-qr {
+    float: none;
+    width: 100%;
+    margin-right: 0;
+  }
+
+  .registro-qr {
+    margin-top: 1.5rem;
+  }
+}
